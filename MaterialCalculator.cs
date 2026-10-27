@@ -21,9 +21,15 @@ internal sealed class MaterialCalculator
         decimal loss = decimal.Parse(row["loss"].ToString(), CultureInfo.InvariantCulture);
         try
         {
-            decimal amount = (decimal)length * (decimal)width * quantity * factor * (1 + loss);
-            return amount > 0 ? checked((int)decimal.Ceiling(amount)) : 1;
+            decimal area = (decimal)length * (decimal)width;
+            if (area > 0) return checked((int)decimal.Ceiling(area * quantity * factor * (1 + loss)));
         }
-        catch (OverflowException) { return -1; }
+        catch (OverflowException)
+        {
+            // Размеры могут выходить за диапазон decimal, даже когда их произведение помещается в int.
+        }
+        double total = length * width * quantity * (double)factor * (1 + (double)loss);
+        if (total > int.MaxValue) return -1;
+        return Math.Max(1, (int)Math.Ceiling(total));
     }
 }

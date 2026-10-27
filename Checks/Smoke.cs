@@ -14,7 +14,7 @@ internal static class Smoke
             using (var db = new Database(file))
             {
                 var calc = new MaterialCalculator(db);
-                if (calc.Calculate(1, 1, 2, 2, 3) != 43 || calc.Calculate(-1, 1, 1, 1, 1) != -1 ||
+                if (calc.Calculate(1, 1, 1, 1e100, 1e-100) != 4 || calc.Calculate(1, 1, 2, 2, 3) != 43 || calc.Calculate(-1, 1, 1, 1, 1) != -1 ||
                     calc.Calculate(1, 0, 1, 1, 1) != -1 || calc.Calculate(1, 1, 1, double.NaN, 1) != -1)
                     throw new Exception("Ошибка расчёта сырья.");
                 if (db.Query("SELECT id FROM product").Rows.Count != 20) throw new Exception("Ошибка импорта.");
